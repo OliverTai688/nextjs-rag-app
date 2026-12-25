@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## 打開示範的 AI
+
+設環境變數 `DEMO_PASSCODE`（自己訂一組通行碼）再重新發布，畫面就會出現通行碼欄位。沒設就關著。
+
 ## Getting Started
 
 First, run the development server:

@@ -5,12 +5,11 @@ import { PGVectorStore } from "@langchain/community/vectorstores/pgvector";
 import { Pool } from "pg";
 import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { Document } from "@langchain/core/documents";
+import { demoGate } from "@/lib/demo";
 
 // 環境變數
 const openaiApiKey = process.env.OPENAI_API_KEY!;
 const dbUrl = process.env.DATABASE_URL!;
-
-console.log("Database URL:", process.env.DATABASE_URL);
 
 // 初始化 PostgreSQL 連線池
 const pool = new Pool({ connectionString: dbUrl });
@@ -26,6 +25,9 @@ const vectorStore = new PGVectorStore(embeddings, {
 
 // API 路由處理
 export async function POST(req: NextRequest) {
+    const closed = demoGate(req);
+    if (closed) return closed;
+
     try {
         const { query } = await req.json();
         if (!query) {
@@ -48,7 +50,7 @@ export async function POST(req: NextRequest) {
 
         console.log("Found", result.rows.length, "similar documents");
 
-        let relevantDocs: [Document<Record<string, any>>, number][] = result.rows.map(
+        let relevantDocs: [Document<Record<string, unknown>>, number][] = result.rows.map(
             (row: { id: number; content: string; similarity: number }) => [
                 new Document({
                     pageContent: row.content,
